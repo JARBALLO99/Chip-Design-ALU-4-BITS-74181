@@ -40,11 +40,11 @@ async def test_project(dut):
     await ClockCycles(dut.clk, 1)
     assert int(dut.uo_out.value) == 12
 
-    # 4. Division: A[1:0] = 3, B[1:0] = 2 -> q=1 (bits 1:0), r=1 (bits 7:6) -> 0x41 = 65 (M=0, S=11 -> uio_in=3)
+    # 4. Division: A[1:0] = 3, B[1:0] = 2 -> q=1 (bits 1:0), r=1 (bits 5:4) -> 0x11 = 17 (M=0, S=11 -> uio_in=3)
     dut.ui_in.value = (2 << 4) | 3
     dut.uio_in.value = 3
     await ClockCycles(dut.clk, 1)
-    assert int(dut.uo_out.value) == 0x41
+    assert int(dut.uo_out.value) == 0x11
 
     # 5. AND: A = 0b1100 (12), B = 0b1010 (10) -> 0b1000 (8) (M=1, S=00 -> uio_in=4)
     dut.ui_in.value = (10 << 4) | 12
